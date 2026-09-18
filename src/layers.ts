@@ -29,8 +29,10 @@ function updateSelectSlider($select: HTMLDivElement){
 
 // Layers
 
-const STANDARD_LAYER = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}${L.Browser.retina ? '@2x.png' : '.png'}`, { subdomains: 'abcd' })
-const LABEL_LAYER = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}${L.Browser.retina ? '@2x.png' : '.png'}`, { subdomains: 'abcd' })
+const CARTO_KEY = 'cb1_2z4x_1_a9cbaaa3d7c3fc5b34cb5b55'
+
+const STANDARD_LAYER = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}${L.Browser.retina ? '@2x.png' : '.png'}?key=${CARTO_KEY}`, { subdomains: 'abcd' })
+const LABEL_LAYER = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}${L.Browser.retina ? '@2x.png' : '.png'}?key=${CARTO_KEY}`, { subdomains: 'abcd' })
 const SATELLITE_LAYER = L.tileLayer(`http://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}`)
 
 export function initLayers(map: L.Map){
